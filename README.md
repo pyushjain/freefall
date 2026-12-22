@@ -370,6 +370,17 @@ cargo build --release --locked --bins
 
 Keep `target/release/freefall`, `freefall-rtc`, and `freefall-wayland` together when moving or installing them.
 
+To run the [Linux bar launcher](packaging/portable/README.md) alongside an installed copy, bundle the three binaries after building. The launcher always uses the adjacent build and skips automatic updates.
+
+```sh
+bundle=target/Freefall-Linux
+install -Dm755 packaging/portable/Freefall "$bundle/Freefall"
+install -Dm755 -t "$bundle/bin" target/release/freefall target/release/freefall-rtc target/release/freefall-wayland
+install -m644 LICENSE packaging/portable/README.md "$bundle/"
+install -m644 src/brand/inter/LICENSE.txt "$bundle/Inter-LICENSE.txt"
+"$bundle/Freefall"
+```
+
 Optional runtime tools on `PATH`: `pacat` (`pulseaudio-utils` / `pipewire-pulse`) for audio; `espeak-ng` for `--speak-labels`; `grim`, `wtype`, and a launcher (`dms`, `fuzzel`, `rofi`, or `wofi`) on Hyprland, Sway, and Niri. On Hyprland, clicks/scrolling prefer `freefall-wayland` and fall back to `ydotool` (`ydotoold`); `Super` shortcuts require `freefall-wayland`. GNOME and KDE Plasma Wayland use XDG Desktop Portals and PipeWire directly.
 
 #### Windows
